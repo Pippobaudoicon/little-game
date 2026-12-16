@@ -19,8 +19,8 @@ npm run dev        # http://localhost:8787
 ## Deploy to Cloudflare
 
 ```bash
-npx wrangler login
-npx wrangler d1 create reaction   # paste the printed database_id into wrangler.jsonc
+npx cf auth login
+npx cf d1 create --name reaction   # paste the printed id into cloudflare.config.ts and package.json
 npm run db:remote
 npm run deploy
 ```

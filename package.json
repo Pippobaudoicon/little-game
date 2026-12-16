@@ -3,12 +3,13 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "wrangler dev",
-    "db:local": "wrangler d1 execute reaction --local --file schema.sql",
-    "db:remote": "wrangler d1 execute reaction --remote --file schema.sql",
-    "deploy": "wrangler deploy"
+    "dev": "cf dev",
+    "db:local": "cf d1 raw eece7dbb-f0bf-4080-b94c-f6ce71e12584 --local --sql=\"$(cat schema.sql)\"",
+    "db:remote": "cf d1 raw eece7dbb-f0bf-4080-b94c-f6ce71e12584 --sql=\"$(cat schema.sql)\"",
+    "deploy": "cf deploy"
   },
   "devDependencies": {
-    "wrangler": "^4.147.0"
+    "cf": "^1.1.0",
+    "wrangler": "^4.174.0"
   }
 }
